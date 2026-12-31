@@ -72,7 +72,6 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-30 bg-[#101822]/95 backdrop-blur border-b border-steam-border px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5 min-w-0">
       <button id="btn-home-logo" class="flex items-center gap-2.5 text-left group focus:outline-none">
@@ -119,7 +118,7 @@
           <input id="sidebar-search" type="text" placeholder="Filter games..." class="w-full bg-steam-bg border border-steam-border rounded-lg pl-9 pr-3 py-1.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400" />
         </div>
         <div class="flex items-center justify-between text-xs">
-          <span id="sidebar-count" class="text-slate-400 font-medium">7 games</span>
+          <span id="sidebar-count" class="text-slate-400 font-medium">Loading...</span>
           <button id="btn-sync-all" class="text-sky-400 hover:text-sky-300 flex items-center gap-1 font-medium transition-colors">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span>Sync All</span>
@@ -140,14 +139,23 @@
           <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-500 inline-block"></span>Cloud</span>
         </div>
         <div class="flex items-center justify-between pt-1 border-t border-steam-border/60">
-          <span class="text-slate-500">Storage: Keep last 3 builds</span>
+          <span class="text-slate-500">Storage: Cloud links preferred</span>
           <button id="btn-reset-demo" class="text-slate-400 hover:text-rose-400 transition-colors underline">Reset Demo</button>
         </div>
       </div>
     </aside>
 
     <main id="main-content" class="flex-1 min-w-0 overflow-y-auto bg-steam-bg">
-      <!-- Dynamic view rendered by JS -->
+      <div class="flex items-center justify-center h-full p-6 text-center">
+        <div class="max-w-sm space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center">
+            <i data-lucide="gamepad-2" class="w-7 h-7 text-white"></i>
+          </div>
+          <h1 class="text-xl font-bold text-white">DevHub Launcher</h1>
+          <p class="text-slate-400 text-sm">Loading library…</p>
+          <p class="text-xs text-slate-500">If this stays blank, the app.js file is still uploading. Open the original HTML file you uploaded for the full experience right now.</p>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -170,20 +178,10 @@
     </button>
   </nav>
 
-  <!-- The full script and all modals (play, github, add-game, etc.) from the original file are required for the complete experience. 
-       Due to message size limits in this session, the complete JS is being prepared in a follow-up push. 
-       For now, open the original HTML file you uploaded in this chat -- it has the full working Play buttons and games. -->
-  <div class="fixed inset-0 flex items-center justify-center bg-[#0e141b] z-40 p-6 text-center">
-    <div class="max-w-sm space-y-5">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/30">
-        <i data-lucide="gamepad-2" class="w-8 h-8 text-white"></i>
-      </div>
-      <h1 class="text-2xl font-bold text-white">DevHub Launcher</h1>
-      <p class="text-slate-400 text-sm leading-relaxed">The full interactive version with working <strong>Play</strong> buttons is ready in the original file you uploaded.</p>
-      <p class="text-xs text-slate-500">Open that HTML file in your browser for the complete experience right now (library, mini-games, notes, GitHub sync). I am continuing to push the complete version to this Pages site.</p>
-      <a href="https://github.com/85b9gs5wvy-cmyk/Dev-hub" class="inline-block px-5 py-2.5 rounded-lg bg-sky-500 text-slate-950 font-semibold text-sm">View Repo</a>
-    </div>
-  </div>
+  <div id="modals-root"></div>
+  <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="app.js"></script>
   <script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>
